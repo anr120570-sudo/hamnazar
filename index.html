@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هم‌نظر | سامانه نظرسنجی</title>
+<style>
+body {
+  font-family: Tahoma, sans-serif;
+  background: #f1f8f3;
+  margin: 0;
+  padding: 20px;
+  color: #234333;
+}
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #0001;
+}
+h1 {text-align:center;color:#27834c}
+.subtitle {text-align:center;color:#718579}
+input, button {
+  width:100%;
+  box-sizing:border-box;
+  padding:14px;
+  margin:8px 0;
+  border-radius:10px;
+  font-size:15px;
+}
+input {border:1px solid #cbded0}
+button {
+  border:0;
+  background:#27834c;
+  color:white;
+  cursor:pointer;
+}
+.option {
+  background:#f1f8f3;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+}
+.result {color:#27834c;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌱 هم‌نظر</h1>
+<p class="subtitle">هر نظر، یک قدم به سوی بهتر شدن</p>
+<hr>
+<h3>ساخت نظرسنجی جدید</h3>
+<input id="question" placeholder="سؤال نظرسنجی را بنویسید">
+<div id="options"></div>
+<button onclick="addOption()">+ افزودن گزینه</button>
+<button onclick="createPoll()">ایجاد نظرسنجی</button>
+<div id="poll"></div>
+</div>
+
+<script>
+let choices = [];
+let votes = [];
+
+function addOption() {
+ const area = document.getElementById('options');
+ const input = document.createElement('input');
+ input.placeholder = 'گزینه ' + (area.children.length + 1);
+ input.className = 'choice';
+ area.appendChild(input);
+}
+
+function createPoll() {
+ const q = document.getElementById('question').value.trim();
+ choices = [...document.querySelectorAll('.choice')]
+   .map(x => x.value.trim()).filter(Boolean);
+ if (!q || choices.length < 2) {
+   alert('سؤال و حداقل دو گزینه وارد کنید');
+   return;
+ }
+ votes = choices.map(() => 0);
+ showPoll(q);
+}
+
+function showPoll(q) {
+ const area = document.getElementById('poll');
+ area.innerHTML = '<h3>' + q.replace(/</g,'&lt;') + '</h3>';
+ choices.forEach((choice,i) => {
+   const div = document.createElement('div');
+   div.className = 'option';
+   const label = document.createElement('label');
+   const radio = document.createElement('input');
+   radio.type = 'radio';
+   radio.name = 'vote';
+   radio.value = i;
+   radio.style.width = 'auto';
+   label.append(radio, document.createTextNode(' ' + choice));
+   div.appendChild(label);
+   area.appendChild(div);
+ });
+ const btn = document.createElement('button');
+ btn.textContent = 'ثبت رأی';
+ btn.onclick = vote;
+ area.appendChild(btn);
+}
+
+function vote() {
+ const selected = document.querySelector('input[name="vote"]:checked');
+ if (!selected) return alert('یک گزینه انتخاب کنید');
+ votes[Number(selected.value)]++;
+ const area = document.getElementById('poll');
+ area.innerHTML = '<h3>نتایج نظرسنجی</h3>';
+ choices.forEach((c,i) => {
+   const p = document.createElement('p');
+   p.textContent = c + ' : ' + votes[i] + ' رأی';
+   area.appendChild(p);
+ });
+}
+addOption();
+addOption();
+</script>
+</body>
+</html>
