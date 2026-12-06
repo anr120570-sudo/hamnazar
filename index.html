@@ -45,7 +45,6 @@
     <div>هر نظر، یک قدم به سوی بهتر شدن</div>
     <div class="muted">سامانه ساده نظرسنجی و جمع‌آوری دیدگاه‌ها</div>
   </header>
-
   <section class="panel">
     <div class="topline">
       <h2>نظرسنجی‌های فعال</h2>
@@ -54,7 +53,6 @@
     <div id="publicMessage" class="notice hidden"></div>
     <div id="pollList"><p class="muted">در حال دریافت نظرسنجی‌ها…</p></div>
   </section>
-
   <section class="panel">
     <h2>ورود مدیر</h2>
     <p class="muted">این بخش فقط برای مدیر سامانه است. کاربران برای رأی دادن نیازی به ثبت‌نام ندارند.</p>
@@ -88,7 +86,6 @@
   </section>
   <footer>هم‌نظر · نسخه اولیه متصل به Firebase</footer>
 </div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
@@ -96,12 +93,12 @@ import {
   signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, getDoc, getDocs, addDoc,
-  query, where, orderBy, serverTimestamp
+  getFirestore, collection, doc, getDocs, addDoc,
+  query, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCnb04xl-I55wcQNBoeMN8zLYkdCc7MK3Q",
+  apiKey: "AIzaSyCnb04xl-I55wcQNBoeMN8zLYkdCc7MK3",
   authDomain: "hamnazar.firebaseapp.com",
   projectId: "hamnazar",
   storageBucket: "hamnazar.firebasestorage.app",
@@ -114,7 +111,6 @@ const ADMIN_UID = "OARSYuozAVOy9kLcc4mAUjZTIIJ3";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const $ = id => document.getElementById(id);
 let currentUser = null;
 let isAdmin = false;
@@ -143,14 +139,15 @@ async function ensureAnonymousSession() {
 
 async function loadPolls() {
   try {
-const q = query(collection(db, "polls"), where("active", "==", true));
+    // بدون orderBy؛ برای جلوگیری از نیاز به شاخص ترکیبی Firestore
+    const q = query(collection(db, "polls"), where("active", "==", true));
     const snap = await getDocs(q);
     pollsCache = snap.docs.map(d => ({id:d.id, ...d.data()}));
     renderPublicPolls();
     if (isAdmin) renderAdminPolls();
   } catch (e) {
-    console.error(e);
-    $("pollList").replaceChildren(safeText("p", "دریافت نظرسنجی‌ها ناموفق بود. تنظیمات Firestore و قوانین دسترسی را بررسی کنید.", "notice error"));
+    console.error("loadPolls error:", e);
+    $("pollList").replaceChildren(safeText("p", "دریافت نظرسنجی‌ها ناموفق بود. لطفاً اتصال و قوانین Firestore را بررسی کنید.", "notice error"));
   }
 }
 
@@ -167,7 +164,7 @@ function renderPublicPolls() {
     card.append(safeText("h2", poll.question));
     card.append(safeText("div", "یک گزینه را انتخاب کنید و رأی خود را ثبت کنید.", "meta"));
     const form = document.createElement("div");
-    poll.options.forEach((option, index) => {
+    (poll.options || []).forEach((option, index) => {
       const label = document.createElement("label");
       label.className = "choice";
       const radio = document.createElement("input");
@@ -191,7 +188,7 @@ function renderPublicPolls() {
         voteBtn.textContent = "رأی ثبت شد";
         form.querySelectorAll("input").forEach(x => x.disabled = true);
       } catch (e) {
-        console.error(e);
+        console.error("vote error:", e);
         if (e.code === "permission-denied" || e.code === "already-exists") {
           message($("publicMessage"), "رأی شما قبلاً ثبت شده یا این نظرسنجی دیگر فعال نیست.", "error");
         } else {
@@ -205,8 +202,7 @@ function renderPublicPolls() {
   }
 }
 
-// Firestore document IDs are fixed to the authenticated user's UID.
-// setDoc without merge creates the one allowed vote; a second attempt is rejected by rules.
+// شناسه سند رأی برابر UID کاربر است تا هر شناسه فقط یک رأی ثبت کند.
 async function addDocIfAllowed(ref, optionIndex) {
   const { setDoc } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
   await setDoc(ref, { optionIndex, createdAt: serverTimestamp() });
@@ -220,7 +216,7 @@ async function loginAdmin() {
   try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (e) {
-    console.error(e);
+    console.error("admin login error:", e);
     message($("adminMessage"), "ورود ناموفق بود. ایمیل و رمز را بررسی کنید.", "error");
   }
 }
@@ -238,21 +234,15 @@ async function createPoll() {
       createdAt: serverTimestamp()
     });
     $("question").value = "";
-    document.querySelectorAll(".pollOption").forEach((x,i) => x.value = "");
+    document.querySelectorAll(".pollOption").forEach(x => x.value = "");
     message($("adminMessage"), "نظرسنجی با موفقیت منتشر شد.", "success");
     await loadPolls();
   } catch (e) {
-    console.error(e);
+    console.error("createPoll error:", e);
     message($("adminMessage"), "ساخت نظرسنجی ناموفق بود. قوانین Firestore را بررسی کنید.", "error");
   } finally {
     $("createBtn").disabled = false;
   }
-}
-
-async function togglePoll(pollId, active) {
-  // Status changes are intentionally not exposed in this client-only build.
-  // A secure server-side/admin update can be added after deploying rules.
-  alert("برای بستن نظرسنجی، در نسخه اول از Firebase Console مقدار active را false کنید.");
 }
 
 async function showResults(poll) {
@@ -278,7 +268,7 @@ async function showResults(poll) {
     });
     host.prepend(report);
   } catch (e) {
-    console.error(e);
+    console.error("showResults error:", e);
     message($("adminMessage"), "گزارش قابل دریافت نیست. قوانین خواندن آرای مدیر را بررسی کنید.", "error");
   }
 }
@@ -323,7 +313,12 @@ $("logoutBtn").addEventListener("click", async () => {
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   if (!user) {
-    try { await signInAnonymously(auth); } catch(e) { console.error(e); setConnection("خطا در ورود ناشناس"); }
+    try {
+      await signInAnonymously(auth);
+    } catch(e) {
+      console.error("anonymous auth error:", e);
+      setConnection("خطا در ورود ناشناس");
+    }
     return;
   }
   isAdmin = user.uid === ADMIN_UID;
@@ -334,10 +329,10 @@ onAuthStateChanged(auth, async user => {
   await loadPolls();
 });
 
-// Start anonymous authentication for public visitors.
+// ورود ناشناس برای بازدیدکنندگان عمومی
 if (!auth.currentUser) {
   signInAnonymously(auth).catch(e => {
-    console.error(e);
+    console.error("anonymous sign-in error:", e);
     setConnection("ورود ناشناس فعال نیست");
   });
 }
