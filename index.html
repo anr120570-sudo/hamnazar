@@ -4,303 +4,768 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#167b58">
-<title>هم‌نظر | سامانه نظرسنجی</title>
+<meta name="theme-color" content="#176b4b">
+<title>هم‌نظر | هر نظر، یک قدم به سوی بهتر شدن</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f8f5;color:#19352b;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-.wrap{width:min(760px,94%);margin:24px auto}
-header{background:linear-gradient(135deg,#116647,#26966d);color:white;padding:25px 22px;border-radius:22px}
-header h1{margin:0;font-size:29px}
-header p{margin:4px 0}
-.status{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:20px;background:#ffffff25;font-size:12px}
-.panel{background:white;border:1px solid #e4ece7;border-radius:18px;padding:19px;margin-top:17px}
-h2{font-size:18px;margin:0 0 13px}
-input,textarea{width:100%;padding:12px;border:1px solid #d6e2da;border-radius:11px;font:inherit;margin:6px 0 10px}
-textarea{min-height:75px}
-button{border:0;border-radius:11px;padding:10px 16px;font:inherit;cursor:pointer;background:#167b58;color:white}
-button:disabled{opacity:.5}
-.secondary{background:#e8f5ee;color:#167b58}
-.hidden{display:none!important}
-.muted{color:#718078;font-size:13px}
-.message{padding:10px;border-radius:10px;background:#f0f7f2;margin-top:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.error{background:#fff1f0;color:#a1261c}
-.poll{border:1px solid #e4ece7;border-radius:15px;padding:15px;margin-top:13px}
-.poll h3{margin:0 0 10px}
-.option{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid #e4ece7;border-radius:10px;margin:7px 0}
-.option input{width:auto;margin:0}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.bar{height:9px;background:#edf2ee;border-radius:20px;overflow:hidden;margin-top:4px}
-.bar span{display:block;height:100%;background:#26966d}
-.footer{text-align:center;color:#8a9890;font-size:12px;margin-top:22px}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green:#176b4b;
+  --green2:#29966c;
+  --light:#e9f5ed;
+  --bg:#f3f8f4;
+  --text:#19382c;
+  --muted:#718579;
+  --white:#fff;
+  --border:#e5eee7;
+  --shadow:0 10px 30px rgba(24,85,57,.08);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,textarea { font-family:inherit; }
+
+.container {
+  width:min(100% - 28px,680px);
+  margin:auto;
+  padding-bottom:45px;
+}
+
+.hero {
+  margin:16px 0 20px;
+  padding:25px 22px 27px;
+  border-radius:25px;
+  color:white;
+  background:linear-gradient(135deg,#12563d,#21875f 65%,#36a878);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(20,105,70,.18);
+}
+
+.hero:before,.hero:after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,.07);
+}
+
+.hero:before {
+  width:190px;height:190px;
+  left:-65px;top:-95px;
+}
+
+.hero:after {
+  width:130px;height:130px;
+  right:-55px;bottom:-65px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+  z-index:1;
+}
+
+.sprout {
+  width:45px;height:45px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:16px;
+  font-size:27px;
+}
+
+.brand h1 {
+  font-size:27px;
+  margin:0;
+  font-weight:800;
+}
+
+.tagline {
+  margin:15px 0 0;
+  font-size:14px;
+  opacity:.94;
+  position:relative;
+  z-index:1;
+}
+
+.hero-note {
+  margin:8px 0 0;
+  font-size:12px;
+  opacity:.75;
+  position:relative;
+  z-index:1;
+}
+
+.topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:0 2px 14px;
+}
+
+.section-title {
+  font-size:18px;
+  font-weight:800;
+  margin:0;
+}
+
+.status {
+  font-size:11px;
+  color:var(--green);
+  background:var(--light);
+  border-radius:20px;
+  padding:6px 11px;
+}
+
+.card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+
+.card h3 {
+  font-size:16px;
+  margin:0 0 14px;
+  line-height:1.9;
+}
+
+.option {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 13px;
+  margin:9px 0;
+  border:1px solid var(--border);
+  border-radius:13px;
+  cursor:pointer;
+  font-size:14px;
+  transition:.2s;
+}
+
+.option:has(input:checked) {
+  border-color:#4ca77d;
+  background:#f0f8f2;
+}
+
+.option input {
+  accent-color:var(--green);
+  width:17px;height:17px;
+}
+
+.btn {
+  border:0;
+  border-radius:13px;
+  padding:12px 17px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:active { transform:scale(.98); }
+
+.primary {
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+}
+
+.secondary {
+  background:#edf6ef;
+  color:var(--green);
+}
+
+.danger {
+  background:#fff0ef;
+  color:#b34b45;
+}
+
+.full { width:100%; }
+
+.btn:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.message {
+  font-size:12px;
+  margin-top:10px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.message.error { color:#c14c46; }
+.message.success { color:#238354; }
+
+.empty {
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  line-height:2;
+}
+
+.empty .emoji { font-size:35px; }
+
+.admin-box {
+  margin-top:25px;
+  padding-top:20px;
+  border-top:1px dashed #d5e5d9;
+}
+
+.admin-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:13px;
+}
+
+.admin-heading h2 {
+  font-size:17px;
+  margin:0;
+}
+
+.field {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  outline:none;
+  font-size:14px;
+  background:#fbfdfb;
+  margin:7px 0;
+  color:var(--text);
+}
+
+.field:focus { border-color:#57a67d; }
+
+textarea.field {
+  min-height:85px;
+  resize:vertical;
+}
+
+.result-row { margin:13px 0; }
+
+.result-info {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.bar {
+  height:9px;
+  background:#edf3ee;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar-fill {
+  height:100%;
+  background:linear-gradient(90deg,#24865d,#72c79a);
+  border-radius:20px;
+}
+
+.footer {
+  text-align:center;
+  font-size:11px;
+  color:#8a9b8e;
+  padding:15px 5px;
+}
+
+.hidden { display:none !important; }
+
+.login-title {
+  font-size:14px;
+  font-weight:700;
+  margin:0 0 8px;
+}
+
+@media(max-width:400px) {
+  .hero { padding:22px 17px; }
+  .brand h1 { font-size:24px; }
+  .card { padding:15px; }
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-<header>
-<div>سامانه مشارکت و تصمیم‌گیری جمعی</div>
-<h1>هم‌نظر</h1>
-<p>هر نظر، یک قدم به سوی بهتر شدن</p>
-<span id="connectionStatus" class="status">در حال اتصال...</span>
-</header>
+<div class="container">
 
-<section class="panel">
-<h2>نظرسنجی‌های فعال</h2>
-<div id="pollList"><p class="muted">در حال دریافت نظرسنجی‌ها...</p></div>
-<div id="pollMessage" class="message hidden"></div>
-</section>
+  <header class="hero">
+    <div class="brand">
+      <div class="sprout" aria-label="جوانه">🌱</div>
+      <h1>هم‌نظر</h1>
+    </div>
+    <p class="tagline">هر نظر، یک قدم به سوی بهتر شدن</p>
+    <p class="hero-note">اینجا صدای هر نظر ارزشمند است.</p>
+  </header>
 
-<section class="panel" id="adminLoginPanel">
-<h2>ورود مدیر</h2>
-<p class="muted">این بخش فقط برای مدیر سامانه است.</p>
-<input id="adminEmail" type="email" placeholder="ایمیل مدیر">
-<input id="adminPassword" type="password" placeholder="رمز عبور">
-<button id="loginBtn">ورود به پنل مدیریت</button>
-<div id="loginMessage" class="message hidden"></div>
-</section>
+  <div class="topline">
+    <h2 class="section-title">نظرسنجی‌های فعال</h2>
+    <span class="status" id="connectionStatus">در حال اتصال...</span>
+  </div>
 
-<section class="panel hidden" id="adminPanel">
-<h2>پنل مدیریت</h2>
-<label>متن سؤال</label>
-<textarea id="question" placeholder="سؤال نظرسنجی را بنویسید..."></textarea>
-<label>گزینه‌ها (هر گزینه در یک خط)</label>
-<textarea id="options" placeholder="موافقم&#10;مخالفم"></textarea>
-<div class="row">
-<button id="createPollBtn">ایجاد نظرسنجی</button>
-<button id="logoutBtn" class="secondary">خروج مدیر</button>
-</div>
-<div id="adminMessage" class="message hidden"></div>
-</section>
-<div class="footer">هم‌نظر • فضایی برای شنیدن دیدگاه‌ها</div>
+  <main id="pollList">
+    <div class="card empty">در حال دریافت نظرسنجی‌ها...</div>
+  </main>
+
+  <section class="card admin-box">
+    <div class="admin-heading">
+      <h2>پنل مدیریت</h2>
+      <span class="status" id="adminStatus">مدیر وارد نشده</span>
+    </div>
+
+    <div id="loginSection">
+      <p class="message">برای ساخت نظرسنجی و مشاهده نتایج، وارد حساب مدیر شوید.</p>
+      <button class="btn secondary full" id="showLoginBtn">ورود مدیر</button>
+
+      <div id="loginForm" class="hidden">
+        <p class="login-title">ورود به مدیریت هم‌نظر</p>
+        <input class="field" id="adminEmail" type="email" placeholder="ایمیل مدیر">
+        <input class="field" id="adminPassword" type="password" placeholder="رمز عبور">
+        <button class="btn primary full" id="loginBtn">ورود</button>
+        <button class="btn secondary full" id="cancelLoginBtn" style="margin-top:8px">انصراف</button>
+        <div class="message" id="loginMessage"></div>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <p class="message">خوش آمدید. از این قسمت می‌توانید نظرسنجی جدید بسازید و نتایج را ببینید.</p>
+
+      <h3>ساخت نظرسنجی جدید</h3>
+      <input class="field" id="pollQuestion" placeholder="سؤال نظرسنجی را بنویسید">
+
+      <textarea class="field" id="pollOptions" placeholder="هر گزینه را در یک خط بنویسید&#10;مثلاً:&#10;موافقم&#10;مخالفم"></textarea>
+
+      <button class="btn primary full" id="createPollBtn">＋ انتشار نظرسنجی</button>
+      <div class="message" id="createMessage"></div>
+
+      <button class="btn danger full" id="logoutBtn" style="margin-top:15px">خروج از حساب مدیر</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    هم‌نظر 🌱 | با هم، برای بهتر شدن
+  </footer>
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
 import {
- getAuth,onAuthStateChanged,signInAnonymously,
- signInWithEmailAndPassword,signOut
+  getAuth,
+  signInAnonymously,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 import {
- getFirestore,collection,query,where,getDocs,
- doc,getDoc,setDoc,addDoc,serverTimestamp
+  getFirestore,
+  collection,
+  query,
+  where,
+  getDocs,
+  addDoc,
+  doc,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyCnb04xl-I55wcQNBoeMN8zLYkdCc7MK3Q",
- authDomain:"hamnazar.firebaseapp.com",
- projectId:"hamnazar",
- storageBucket:"hamnazar.firebasestorage.app",
- messagingSenderId:"632459765158",
- appId:"1:632459765158:web:6d76280f1faea19cec9b67",
- measurementId:"G-123PFRE3KY"
+/* تنظیمات Firebase */
+const firebaseConfig = {
+  apiKey: "AIzaSyCnb04xl-I55wcQNBoeMN8zLYkdCc7MK3",
+  authDomain: "hamnazar.firebaseapp.com",
+  projectId: "hamnazar",
+  storageBucket: "hamnazar.firebasestorage.app",
+  messagingSenderId: "632459765158",
+  appId: "1:632459765158:web:6d76280f1faea19cec9b67",
+  measurementId: "G-123PFRE3KY"
 };
 
-const ADMIN_UID="OARSYuozAVOy9kLcc4mAUjZTIIJ3";
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const ADMIN_UID = "OARSYuozAVOy9kLcc4mAUjZTIIJ3";
 
-let isAdmin=false;
-let loading=false;
-const $=id=>document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-function message(id,text,error=false){
- const el=$(id);
- el.textContent=text;
- el.classList.remove("hidden","error");
- if(error)el.classList.add("error");
-}
-function hide(id){$(id).classList.add("hidden")}
-function status(text){$("connectionStatus").textContent=text}
-function make(tag,cls,text){
- const el=document.createElement(tag);
- if(cls)el.className=cls;
- if(text!==undefined)el.textContent=text;
- return el;
-}
-function errorText(e){
- const code=e?.code||"unknown";
- const map={
- "auth/invalid-credential":"ایمیل یا رمز عبور صحیح نیست.",
- "auth/wrong-password":"رمز عبور اشتباه است.",
- "auth/user-not-found":"حساب مدیر پیدا نشد.",
- "auth/invalid-email":"ساختار ایمیل صحیح نیست.",
- "auth/too-many-requests":"تلاش ناموفق زیاد بوده؛ کمی بعد امتحان کنید.",
- "permission-denied":"دسترسی Firestore رد شد؛ قوانین را بررسی کنید.",
- "unavailable":"ارتباط برقرار نشد؛ اینترنت را بررسی کنید."
- };
- return (map[code]||e?.message||"خطای نامشخص")+"\nکد خطا: "+code;
+let currentUser = null;
+let anonymousStarting = false;
+let polls = [];
+
+const $ = id => document.getElementById(id);
+
+function setMessage(id, message, type = "") {
+  const el = $(id);
+  el.textContent = message;
+  el.className = "message " + type;
 }
 
-async function loadPolls(){
- if(loading)return;
- loading=true;
- const list=$("pollList");
- list.replaceChildren(make("p","muted","در حال دریافت نظرسنجی‌ها..."));
- hide("pollMessage");
- try{
-  const q=query(collection(db,"polls"),where("active","==",true));
-  const snap=await getDocs(q);
-  list.replaceChildren();
-  if(snap.empty){
-   list.append(make("p","muted","هنوز نظرسنجی فعالی وجود ندارد."));
-   return;
-  }
-  snap.forEach(d=>list.append(renderPoll({id:d.id,...d.data()})));
- }catch(e){
-  console.error(e);
-  list.replaceChildren(make("p","muted","دریافت نظرسنجی‌ها ناموفق بود."));
-  message("pollMessage",errorText(e),true);
- }finally{loading=false}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-function renderPoll(poll){
- const card=make("article","poll");
- card.append(make("h3","",poll.question||"بدون عنوان"));
- const group="poll-"+poll.id;
- (poll.options||[]).forEach((option,i)=>{
-  const label=make("label","option");
-  const radio=document.createElement("input");
-  radio.type="radio";
-  radio.name=group;
-  radio.value=String(i);
-  label.append(radio,make("span","",String(option)));
-  card.append(label);
- });
- const actions=make("div","row");
- const vote=make("button","","ثبت رأی");
- vote.addEventListener("click",async()=>{
-  const selected=card.querySelector('input[name="'+group+'"]:checked');
-  if(!selected)return message("pollMessage","لطفاً یک گزینه انتخاب کنید.",true);
-  vote.disabled=true;
-  try{
-   let voter=auth.currentUser;
-   if(!voter)voter=(await signInAnonymously(auth)).user;
-   if(!voter.isAnonymous){
-    throw new Error("برای رأی‌دهی باید از نشست ناشناس استفاده شود.");
-   }
-   const ref=doc(db,"polls",poll.id,"votes",voter.uid);
-   const old=await getDoc(ref);
-   if(old.exists()){
-    message("pollMessage","رأی شما قبلاً ثبت شده است.");
-    card.querySelectorAll("input").forEach(x=>x.disabled=true);
+function showConnection(message, good = true) {
+  $("connectionStatus").textContent = message;
+  $("connectionStatus").style.color = good ? "#176b4b" : "#b34b45";
+}
+
+/* مدیریت وضعیت ورود */
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+
+  if (!user) {
+    $("adminPanel").classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
+    $("adminStatus").textContent = "مدیر وارد نشده";
+
+    if (!anonymousStarting) {
+      anonymousStarting = true;
+      try {
+        await signInAnonymously(auth);
+      } catch (error) {
+        showConnection("خطا در اتصال", false);
+        console.error(error);
+      } finally {
+        anonymousStarting = false;
+      }
+    }
     return;
-   }
-   await setDoc(ref,{
-    optionIndex:Number(selected.value),
-    createdAt:serverTimestamp()
-   });
-   message("pollMessage","رأی شما با موفقیت ثبت شد. سپاس از مشارکت شما.");
-   card.querySelectorAll("input,button").forEach(x=>x.disabled=true);
-  }catch(e){
-   console.error(e);
-   message("pollMessage",errorText(e),true);
-  }finally{vote.disabled=false}
- });
- actions.append(vote);
- if(isAdmin){
-  const result=make("button","secondary","مشاهده نتایج");
-  result.addEventListener("click",()=>showResults(poll,card));
-  actions.append(result);
- }
- card.append(actions);
- return card;
-}
+  }
 
-async function showResults(poll,card){
- try{
-  const snap=await getDocs(collection(db,"polls",poll.id,"votes"));
-  const counts=(poll.options||[]).map(()=>0);
-  snap.forEach(d=>{
-   const i=d.data().optionIndex;
-   if(Number.isInteger(i)&&i>=0&&i<counts.length)counts[i]++;
-  });
-  const total=counts.reduce((a,b)=>a+b,0);
-  const box=make("div","message");
-  box.append(make("strong","","نتایج: "+total+" رأی"));
-  (poll.options||[]).forEach((option,i)=>{
-   const percent=total?Math.round(counts[i]/total*100):0;
-   const line=make("div","","");
-   line.append(make("div","",option+": "+counts[i]+" رأی ("+percent+"٪)"));
-   const bar=make("div","bar","");
-   const fill=document.createElement("span");
-   fill.style.width=percent+"%";
-   bar.append(fill);
-   line.append(bar);
-   box.append(line);
-  });
-  const old=card.querySelector(".results-box");
-  if(old)old.remove();
-  box.classList.add("results-box");
-  card.append(box);
- }catch(e){
-  message("adminMessage",errorText(e),true);
- }
-}
+  const isAdmin = user.uid === ADMIN_UID;
 
-onAuthStateChanged(auth,async user=>{
- isAdmin=!!user&&user.uid===ADMIN_UID;
- $("adminLoginPanel").classList.toggle("hidden",isAdmin);
- $("adminPanel").classList.toggle("hidden",!isAdmin);
- status(isAdmin?"مدیر وارد شده است":user?.isAnonymous?"اتصال برقرار است؛ رأی‌دهی ناشناس":"در حال اتصال...");
- await loadPolls();
-});
+  if (isAdmin) {
+    $("adminPanel").classList.remove("hidden");
+    $("loginSection").classList.add("hidden");
+    $("adminStatus").textContent = "مدیر فعال";
+  } else {
+    $("adminPanel").classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
+    $("adminStatus").textContent = "مدیر وارد نشده";
+  }
 
-$("loginBtn").addEventListener("click",async()=>{
- const email=$("adminEmail").value.trim();
- const password=$("adminPassword").value;
- if(!email||!password)return message("loginMessage","ایمیل و رمز عبور را وارد کنید.",true);
- $("loginBtn").disabled=true;
- try{
-  await signInWithEmailAndPassword(auth,email,password);
-  $("adminPassword").value="";
-  message("loginMessage","ورود موفقیت‌آمیز بود.");
- }catch(e){
-  console.error(e);
-  message("loginMessage",errorText(e),true);
- }finally{$("loginBtn").disabled=false}
-});
-
-$("createPollBtn").addEventListener("click",async()=>{
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)
-  return message("adminMessage","ابتدا با حساب مدیر وارد شوید.",true);
- const question=$("question").value.trim();
- const options=$("options").value.split("\n").map(x=>x.trim()).filter(Boolean);
- if(!question)return message("adminMessage","متن سؤال را وارد کنید.",true);
- if(options.length<2||options.length>8)
-  return message("adminMessage","تعداد گزینه‌ها باید بین ۲ تا ۸ باشد.",true);
- $("createPollBtn").disabled=true;
- try{
-  await addDoc(collection(db,"polls"),{
-   question,options,active:true,
-   createdBy:auth.currentUser.uid,
-   createdAt:serverTimestamp()
-  });
-  $("question").value="";
-  $("options").value="";
-  message("adminMessage","نظرسنجی با موفقیت ایجاد شد.");
+  showConnection("متصل به سامانه");
   await loadPolls();
- }catch(e){
-  console.error(e);
-  message("adminMessage",errorText(e),true);
- }finally{$("createPollBtn").disabled=false}
 });
 
-$("logoutBtn").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
-  await signInAnonymously(auth);
-  message("pollMessage","از حساب مدیر خارج شدید.");
- }catch(e){message("adminMessage",errorText(e),true)}
-});
+/* دریافت نظرسنجی‌ها */
+async function loadPolls() {
+  const list = $("pollList");
+  list.innerHTML = '<div class="card empty">در حال دریافت اطلاعات...</div>';
 
-if(!auth.currentUser){
- signInAnonymously(auth).catch(e=>{
-  console.error(e);
-  status("خطا در اتصال");
-  message("pollMessage",errorText(e),true);
- });
+  try {
+    const q = query(
+      collection(db, "polls"),
+      where("active", "==", true)
+    );
+
+    const snapshot = await getDocs(q);
+    polls = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    renderPolls();
+  } catch (error) {
+    console.error(error);
+    showConnection("خطا در دریافت اطلاعات", false);
+    list.innerHTML = `
+      <div class="card empty">
+        دریافت نظرسنجی‌ها با مشکل روبه‌رو شد.<br>
+        <span>${escapeHTML(error.code || error.message)}</span>
+        <br><button class="btn secondary" id="retryBtn">تلاش دوباره</button>
+      </div>`;
+    $("retryBtn").addEventListener("click", loadPolls);
+  }
 }
+
+/* نمایش نظرسنجی‌ها */
+function renderPolls() {
+  const list = $("pollList");
+
+  if (!polls.length) {
+    list.innerHTML = `
+      <div class="card empty">
+        <div class="emoji">🌱</div>
+        هنوز نظرسنجی فعالی منتشر نشده است.<br>
+        به‌زودی اینجا پر از نظرهای ارزشمند می‌شود.
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  polls.forEach(poll => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const options = Array.isArray(poll.options) ? poll.options : [];
+
+    card.innerHTML = `
+      <h3>${escapeHTML(poll.question)}</h3>
+      <div class="options">
+        ${options.map((option, index) => `
+          <label class="option">
+            <input type="radio"
+              name="vote-${escapeHTML(poll.id)}"
+              value="${index}">
+            <span>${escapeHTML(option)}</span>
+          </label>
+        `).join("")}
+      </div>
+      <button class="btn primary full vote-btn">ثبت نظر من</button>
+      <div class="message vote-message">نظر شما برای ما ارزشمند است 💚</div>
+      <div class="results-area"></div>
+    `;
+
+    const voteButton = card.querySelector(".vote-btn");
+    const voteMessage = card.querySelector(".vote-message");
+
+    voteButton.addEventListener("click", async () => {
+      const selected = card.querySelector(
+        `input[name="vote-${CSS.escape(poll.id)}"]:checked`
+      );
+
+      if (!selected) {
+        voteMessage.textContent = "لطفاً یکی از گزینه‌ها را انتخاب کنید.";
+        voteMessage.className = "message error";
+        return;
+      }
+
+      if (!auth.currentUser) {
+        voteMessage.textContent = "اتصال برقرار نیست. کمی بعد دوباره تلاش کنید.";
+        voteMessage.className = "message error";
+        return;
+      }
+
+      voteButton.disabled = true;
+      voteButton.textContent = "در حال ثبت رأی...";
+
+      try {
+        const voter = auth.currentUser;
+
+        const voteRef = doc(
+          db,
+          "polls",
+          poll.id,
+          "votes",
+          voter.uid
+        );
+
+        await setDoc(voteRef, {
+          optionIndex: Number(selected.value),
+          createdAt: serverTimestamp()
+        });
+
+        voteMessage.textContent = "نظر شما با موفقیت ثبت شد. سپاس از همراهی شما 🌱";
+        voteMessage.className = "message success";
+        voteButton.textContent = "رأی ثبت شد";
+      } catch (error) {
+        console.error(error);
+
+        if (error.code === "permission-denied") {
+          voteMessage.textContent = "رأی ثبت نشد؛ احتمالاً قبلاً با این شناسه رأی داده‌اید.";
+        } else {
+          voteMessage.textContent = "ثبت رأی انجام نشد: " + (error.code || "خطای ارتباط");
+        }
+
+        voteMessage.className = "message error";
+        voteButton.disabled = false;
+        voteButton.textContent = "تلاش دوباره";
+      }
+    });
+
+    if (currentUser && currentUser.uid === ADMIN_UID) {
+      const resultButton = document.createElement("button");
+      resultButton.className = "btn secondary full";
+      resultButton.style.marginTop = "9px";
+      resultButton.textContent = "مشاهده نتایج";
+      resultButton.addEventListener("click", () => showResults(poll, card));
+      card.appendChild(resultButton);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+/* مشاهده نتایج مخصوص مدیر */
+async function showResults(poll, card) {
+  const area = card.querySelector(".results-area");
+  area.innerHTML = '<p class="message">در حال دریافت نتایج...</p>';
+
+  try {
+    const snapshot = await getDocs(
+      collection(db, "polls", poll.id, "votes")
+    );
+
+    const counts = (poll.options || []).map(() => 0);
+
+    snapshot.forEach(item => {
+      const index = item.data().optionIndex;
+      if (Number.isInteger(index) && counts[index] !== undefined) {
+        counts[index]++;
+      }
+    });
+
+    const total = counts.reduce((sum, value) => sum + value, 0);
+
+    area.innerHTML = `
+      <div style="margin-top:18px;border-top:1px dashed #d5e5d9;padding-top:14px">
+        <strong style="font-size:14px">نتایج نظرسنجی</strong>
+        <p class="message">تعداد کل رأی‌ها: ${total}</p>
+        ${(poll.options || []).map((option, index) => {
+          const percent = total ? Math.round(counts[index] / total * 100) : 0;
+          return `
+            <div class="result-row">
+              <div class="result-info">
+                <span>${escapeHTML(option)}</span>
+                <strong>${counts[index]} رأی | ${percent}٪</strong>
+              </div>
+              <div class="bar">
+                <div class="bar-fill" style="width:${percent}%"></div>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>
+    `;
+  } catch (error) {
+    console.error(error);
+    area.innerHTML = `<p class="message error">خطا در دریافت نتایج: ${escapeHTML(error.code || error.message)}</p>`;
+  }
+}
+
+/* نمایش فرم ورود مدیر */
+$("showLoginBtn").addEventListener("click", () => {
+  $("loginForm").classList.remove("hidden");
+  $("showLoginBtn").classList.add("hidden");
+});
+
+$("cancelLoginBtn").addEventListener("click", () => {
+  $("loginForm").classList.add("hidden");
+  $("showLoginBtn").classList.remove("hidden");
+  setMessage("loginMessage", "");
+});
+
+/* ورود مدیر */
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
+
+  if (!email || !password) {
+    setMessage("loginMessage", "ایمیل و رمز عبور را وارد کنید.", "error");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  setMessage("loginMessage", "در حال بررسی اطلاعات...");
+
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      setMessage("loginMessage", "این حساب دسترسی مدیریت ندارد.", "error");
+      return;
+    }
+
+    setMessage("loginMessage", "ورود موفق بود.", "success");
+  } catch (error) {
+    console.error(error);
+    setMessage(
+      "loginMessage",
+      "ورود ناموفق بود: " + (error.code || error.message),
+      "error"
+    );
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+/* ساخت نظرسنجی */
+$("createPollBtn").addEventListener("click", async () => {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    setMessage("createMessage", "دسترسی مدیر تأیید نشد.", "error");
+    return;
+  }
+
+  const question = $("pollQuestion").value.trim();
+  const options = $("pollOptions").value
+    .split("\n")
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  if (!question) {
+    setMessage("createMessage", "متن سؤال را وارد کنید.", "error");
+    return;
+  }
+
+  if (options.length < 2 || options.length > 8) {
+    setMessage("createMessage", "تعداد گزینه‌ها باید بین ۲ تا ۸ باشد.", "error");
+    return;
+  }
+
+  $("createPollBtn").disabled = true;
+  $("createPollBtn").textContent = "در حال انتشار...";
+
+  try {
+    await addDoc(collection(db, "polls"), {
+      question,
+      options,
+      active: true,
+      createdBy: auth.currentUser.uid,
+      createdAt: serverTimestamp()
+    });
+
+    $("pollQuestion").value = "";
+    $("pollOptions").value = "";
+
+    setMessage("createMessage", "نظرسنجی با موفقیت منتشر شد 🌱", "success");
+    await loadPolls();
+  } catch (error) {
+    console.error(error);
+    setMessage(
+      "createMessage",
+      "انتشار انجام نشد: " + (error.code || error.message),
+      "error"
+    );
+  } finally {
+    $("createPollBtn").disabled = false;
+    $("createPollBtn").textContent = "＋ انتشار نظرسنجی";
+  }
+});
+
+/* خروج مدیر و بازگشت به حالت ناشناس */
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error(error);
+    alert("خروج انجام نشد. دوباره تلاش کنید.");
+  }
+});
 </script>
 </body>
 </html>
