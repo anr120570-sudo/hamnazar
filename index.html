@@ -143,7 +143,7 @@ async function ensureAnonymousSession() {
 
 async function loadPolls() {
   try {
-    const q = query(collection(db, "polls"), where("active", "==", true), orderBy("createdAt", "desc"));
+const q = query(collection(db, "polls"), where("active", "==", true));
     const snap = await getDocs(q);
     pollsCache = snap.docs.map(d => ({id:d.id, ...d.data()}));
     renderPublicPolls();
