@@ -217,7 +217,19 @@ async function loginAdmin() {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (e) {
     console.error("admin login error:", e);
-    message($("adminMessage"), "ورود ناموفق بود. ایمیل و رمز را بررسی کنید.", "error");
+    const code = e?.code || "unknown";
+    const friendly = {
+      "auth/invalid-credential": "ایمیل یا رمز عبور صحیح نیست. لطفاً اطلاعات حساب مدیر را بررسی کنید.",
+      "auth/wrong-password": "رمز عبور نادرست است. رمز فعلی حساب Firebase را وارد کنید.",
+      "auth/user-not-found": "این ایمیل در Firebase Authentication ثبت نشده است.",
+      "auth/invalid-email": "قالب ایمیل واردشده معتبر نیست.",
+      "auth/too-many-requests": "تلاش‌های ورود زیاد بوده است. کمی صبر کنید و دوباره امتحان کنید.",
+      "auth/unauthorized-domain": "دامنه سایت در Firebase مجاز نشده است. دامنه GitHub Pages را در Authorized domains اضافه کنید.",
+      "auth/network-request-failed": "ارتباط اینترنت یا دسترسی به سرویس Firebase برقرار نیست.",
+      "auth/operation-not-allowed": "روش ورود ایمیل و رمز عبور در Firebase فعال نیست."
+    };
+    const detail = friendly[code] || ("خطای Firebase: " + code);
+    message($("adminMessage"), detail + " (کد: " + code + ")", "error");
   }
 }
 
