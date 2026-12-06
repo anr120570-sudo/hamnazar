@@ -1,352 +1,305 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#287b4b">
-  <title>هم‌نظر | سامانه نظرسنجی</title>
-  <style>
-    :root{--green:#287b4b;--green2:#eaf5ed;--ink:#20352a;--muted:#718078;--line:#dce8df;--danger:#b42318}
-    *{box-sizing:border-box}
-    body{margin:0;padding:18px;background:#f1f7f2;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-    .wrap{max-width:760px;margin:24px auto}
-    header,.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 26px #173b2410;margin-bottom:16px}
-    header{text-align:center}
-    h1{margin:0;color:var(--green);font-size:30px}
-    h2{font-size:19px;margin:0 0 12px}
-    .muted{color:var(--muted);font-size:13px}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-    input,textarea,button{font:inherit}
-    input[type=email],input[type=password],input[type=text],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;margin:6px 0 12px}
-    textarea{min-height:80px;resize:vertical}
-    button{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:white;cursor:pointer;font-weight:bold}
-    button.secondary{background:var(--green2);color:var(--green)}
-    button.danger{background:#fff0ef;color:var(--danger)}
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .hidden{display:none!important}
-    .poll{border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;background:#fff}
-    .choice{display:block;padding:10px 12px;margin:8px 0;background:#f5faf6;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-    .choice input{margin-left:8px}
-    .notice{padding:11px 13px;border-radius:11px;background:#eef6ff;color:#214c70;margin:10px 0;font-size:13px}
-    .error{background:#fff0ef;color:var(--danger)}
-    .success{background:#edf8ef;color:#226b3c}
-    .bar{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin-top:5px}
-    .bar span{display:block;height:100%;background:#48a66a}
-    .meta{font-size:12px;color:var(--muted)}
-    .topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-    footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#167b58">
+<title>هم‌نظر | سامانه نظرسنجی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f8f5;color:#19352b;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{width:min(760px,94%);margin:24px auto}
+header{background:linear-gradient(135deg,#116647,#26966d);color:white;padding:25px 22px;border-radius:22px}
+header h1{margin:0;font-size:29px}
+header p{margin:4px 0}
+.status{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:20px;background:#ffffff25;font-size:12px}
+.panel{background:white;border:1px solid #e4ece7;border-radius:18px;padding:19px;margin-top:17px}
+h2{font-size:18px;margin:0 0 13px}
+input,textarea{width:100%;padding:12px;border:1px solid #d6e2da;border-radius:11px;font:inherit;margin:6px 0 10px}
+textarea{min-height:75px}
+button{border:0;border-radius:11px;padding:10px 16px;font:inherit;cursor:pointer;background:#167b58;color:white}
+button:disabled{opacity:.5}
+.secondary{background:#e8f5ee;color:#167b58}
+.hidden{display:none!important}
+.muted{color:#718078;font-size:13px}
+.message{padding:10px;border-radius:10px;background:#f0f7f2;margin-top:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.error{background:#fff1f0;color:#a1261c}
+.poll{border:1px solid #e4ece7;border-radius:15px;padding:15px;margin-top:13px}
+.poll h3{margin:0 0 10px}
+.option{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid #e4ece7;border-radius:10px;margin:7px 0}
+.option input{width:auto;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:9px;background:#edf2ee;border-radius:20px;overflow:hidden;margin-top:4px}
+.bar span{display:block;height:100%;background:#26966d}
+.footer{text-align:center;color:#8a9890;font-size:12px;margin-top:22px}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>🌱 هم‌نظر</h1>
-    <div>هر نظر، یک قدم به سوی بهتر شدن</div>
-    <div class="muted">سامانه ساده نظرسنجی و جمع‌آوری دیدگاه‌ها</div>
-  </header>
-  <section class="panel">
-    <div class="topline">
-      <h2>نظرسنجی‌های فعال</h2>
-      <span id="connection" class="meta">در حال اتصال…</span>
-    </div>
-    <div id="publicMessage" class="notice hidden"></div>
-    <div id="pollList"><p class="muted">در حال دریافت نظرسنجی‌ها…</p></div>
-  </section>
-  <section class="panel">
-    <h2>ورود مدیر</h2>
-    <p class="muted">این بخش فقط برای مدیر سامانه است. کاربران برای رأی دادن نیازی به ثبت‌نام ندارند.</p>
-    <div id="adminLogin">
-      <label for="email">ایمیل مدیر</label>
-      <input id="email" type="email" autocomplete="username" placeholder="ایمیل مدیر">
-      <label for="password">رمز عبور</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
-      <button id="loginBtn">ورود به پنل مدیریت</button>
-    </div>
-    <div id="adminPanel" class="hidden">
-      <div class="notice success">وارد پنل مدیریت شده‌اید.</div>
-      <h2>ساخت نظرسنجی جدید</h2>
-      <label for="question">متن سؤال</label>
-      <textarea id="question" placeholder="مثلاً کدام موضوع برای شما اولویت بیشتری دارد؟"></textarea>
-      <label>گزینه‌ها (حداقل دو گزینه)</label>
-      <div id="optionInputs">
-        <input class="pollOption" type="text" placeholder="گزینه اول">
-        <input class="pollOption" type="text" placeholder="گزینه دوم">
-      </div>
-      <div class="row">
-        <button id="addOptionBtn" class="secondary" type="button">+ افزودن گزینه</button>
-        <button id="createBtn" type="button">انتشار نظرسنجی</button>
-      </div>
-      <hr>
-      <h2>مدیریت و گزارش نظرسنجی‌ها</h2>
-      <div id="adminPollList"><p class="muted">در حال بارگذاری…</p></div>
-      <button id="logoutBtn" class="secondary" type="button">خروج از پنل مدیریت</button>
-    </div>
-    <div id="adminMessage" class="notice hidden"></div>
-  </section>
-  <footer>هم‌نظر · نسخه اولیه متصل به Firebase</footer>
-</div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {
-  getAuth, signInAnonymously, signInWithEmailAndPassword,
-  signOut, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
-  getFirestore, collection, doc, getDocs, addDoc,
-  query, where, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+<header>
+<div>سامانه مشارکت و تصمیم‌گیری جمعی</div>
+<h1>هم‌نظر</h1>
+<p>هر نظر، یک قدم به سوی بهتر شدن</p>
+<span id="connectionStatus" class="status">در حال اتصال...</span>
+</header>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCnb04xl-I55wcQNBoeMN8zLYkdCc7MK3",
-  authDomain: "hamnazar.firebaseapp.com",
-  projectId: "hamnazar",
-  storageBucket: "hamnazar.firebasestorage.app",
-  messagingSenderId: "632459765158",
-  appId: "1:632459765158:web:6d76280f1faea19cec9b67",
-  measurementId: "G-123PFRE3KY"
+<section class="panel">
+<h2>نظرسنجی‌های فعال</h2>
+<div id="pollList"><p class="muted">در حال دریافت نظرسنجی‌ها...</p></div>
+<div id="pollMessage" class="message hidden"></div>
+</section>
+
+<section class="panel" id="adminLoginPanel">
+<h2>ورود مدیر</h2>
+<p class="muted">این بخش فقط برای مدیر سامانه است.</p>
+<input id="adminEmail" type="email" placeholder="ایمیل مدیر">
+<input id="adminPassword" type="password" placeholder="رمز عبور">
+<button id="loginBtn">ورود به پنل مدیریت</button>
+<div id="loginMessage" class="message hidden"></div>
+</section>
+
+<section class="panel hidden" id="adminPanel">
+<h2>پنل مدیریت</h2>
+<label>متن سؤال</label>
+<textarea id="question" placeholder="سؤال نظرسنجی را بنویسید..."></textarea>
+<label>گزینه‌ها (هر گزینه در یک خط)</label>
+<textarea id="options" placeholder="موافقم&#10;مخالفم"></textarea>
+<div class="row">
+<button id="createPollBtn">ایجاد نظرسنجی</button>
+<button id="logoutBtn" class="secondary">خروج مدیر</button>
+</div>
+<div id="adminMessage" class="message hidden"></div>
+</section>
+<div class="footer">هم‌نظر • فضایی برای شنیدن دیدگاه‌ها</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+ getAuth,onAuthStateChanged,signInAnonymously,
+ signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+ getFirestore,collection,query,where,getDocs,
+ doc,getDoc,setDoc,addDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCnb04xl-I55wcQNBoeMN8zLYkdCc7MK3Q",
+ authDomain:"hamnazar.firebaseapp.com",
+ projectId:"hamnazar",
+ storageBucket:"hamnazar.firebasestorage.app",
+ messagingSenderId:"632459765158",
+ appId:"1:632459765158:web:6d76280f1faea19cec9b67",
+ measurementId:"G-123PFRE3KY"
 };
 
-const ADMIN_UID = "OARSYuozAVOy9kLcc4mAUjZTIIJ3";
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = id => document.getElementById(id);
-let currentUser = null;
-let isAdmin = false;
-let pollsCache = [];
+const ADMIN_UID="OARSYuozAVOy9kLcc4mAUjZTIIJ3";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-function message(target, text, type="") {
-  target.textContent = text;
-  target.className = "notice " + type;
-  target.classList.remove("hidden");
-}
-function clearMessage(target) {
-  target.textContent = "";
-  target.className = "notice hidden";
-}
-function safeText(tag, text, className="") {
-  const el = document.createElement(tag);
-  el.textContent = text ?? "";
-  if (className) el.className = className;
-  return el;
-}
-function setConnection(text) { $("connection").textContent = text; }
+let isAdmin=false;
+let loading=false;
+const $=id=>document.getElementById(id);
 
-async function ensureAnonymousSession() {
-  if (!auth.currentUser) await signInAnonymously(auth);
+function message(id,text,error=false){
+ const el=$(id);
+ el.textContent=text;
+ el.classList.remove("hidden","error");
+ if(error)el.classList.add("error");
+}
+function hide(id){$(id).classList.add("hidden")}
+function status(text){$("connectionStatus").textContent=text}
+function make(tag,cls,text){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ return el;
+}
+function errorText(e){
+ const code=e?.code||"unknown";
+ const map={
+ "auth/invalid-credential":"ایمیل یا رمز عبور صحیح نیست.",
+ "auth/wrong-password":"رمز عبور اشتباه است.",
+ "auth/user-not-found":"حساب مدیر پیدا نشد.",
+ "auth/invalid-email":"ساختار ایمیل صحیح نیست.",
+ "auth/too-many-requests":"تلاش ناموفق زیاد بوده؛ کمی بعد امتحان کنید.",
+ "permission-denied":"دسترسی Firestore رد شد؛ قوانین را بررسی کنید.",
+ "unavailable":"ارتباط برقرار نشد؛ اینترنت را بررسی کنید."
+ };
+ return (map[code]||e?.message||"خطای نامشخص")+"\nکد خطا: "+code;
 }
 
-async function loadPolls() {
-  try {
-    // بدون orderBy؛ برای جلوگیری از نیاز به شاخص ترکیبی Firestore
-    const q = query(collection(db, "polls"), where("active", "==", true));
-    const snap = await getDocs(q);
-    pollsCache = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    renderPublicPolls();
-    if (isAdmin) renderAdminPolls();
-  } catch (e) {
-    console.error("loadPolls error:", e);
-    $("pollList").replaceChildren(safeText("p", "دریافت نظرسنجی‌ها ناموفق بود. لطفاً اتصال و قوانین Firestore را بررسی کنید.", "notice error"));
+async function loadPolls(){
+ if(loading)return;
+ loading=true;
+ const list=$("pollList");
+ list.replaceChildren(make("p","muted","در حال دریافت نظرسنجی‌ها..."));
+ hide("pollMessage");
+ try{
+  const q=query(collection(db,"polls"),where("active","==",true));
+  const snap=await getDocs(q);
+  list.replaceChildren();
+  if(snap.empty){
+   list.append(make("p","muted","هنوز نظرسنجی فعالی وجود ندارد."));
+   return;
   }
+  snap.forEach(d=>list.append(renderPoll({id:d.id,...d.data()})));
+ }catch(e){
+  console.error(e);
+  list.replaceChildren(make("p","muted","دریافت نظرسنجی‌ها ناموفق بود."));
+  message("pollMessage",errorText(e),true);
+ }finally{loading=false}
 }
 
-function renderPublicPolls() {
-  const host = $("pollList");
-  host.replaceChildren();
-  if (!pollsCache.length) {
-    host.append(safeText("p", "در حال حاضر نظرسنجی فعالی وجود ندارد.", "muted"));
+function renderPoll(poll){
+ const card=make("article","poll");
+ card.append(make("h3","",poll.question||"بدون عنوان"));
+ const group="poll-"+poll.id;
+ (poll.options||[]).forEach((option,i)=>{
+  const label=make("label","option");
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name=group;
+  radio.value=String(i);
+  label.append(radio,make("span","",String(option)));
+  card.append(label);
+ });
+ const actions=make("div","row");
+ const vote=make("button","","ثبت رأی");
+ vote.addEventListener("click",async()=>{
+  const selected=card.querySelector('input[name="'+group+'"]:checked');
+  if(!selected)return message("pollMessage","لطفاً یک گزینه انتخاب کنید.",true);
+  vote.disabled=true;
+  try{
+   let voter=auth.currentUser;
+   if(!voter)voter=(await signInAnonymously(auth)).user;
+   if(!voter.isAnonymous){
+    throw new Error("برای رأی‌دهی باید از نشست ناشناس استفاده شود.");
+   }
+   const ref=doc(db,"polls",poll.id,"votes",voter.uid);
+   const old=await getDoc(ref);
+   if(old.exists()){
+    message("pollMessage","رأی شما قبلاً ثبت شده است.");
+    card.querySelectorAll("input").forEach(x=>x.disabled=true);
     return;
-  }
-  for (const poll of pollsCache) {
-    const card = document.createElement("article");
-    card.className = "poll";
-    card.append(safeText("h2", poll.question));
-    card.append(safeText("div", "یک گزینه را انتخاب کنید و رأی خود را ثبت کنید.", "meta"));
-    const form = document.createElement("div");
-    (poll.options || []).forEach((option, index) => {
-      const label = document.createElement("label");
-      label.className = "choice";
-      const radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = "vote-" + poll.id;
-      radio.value = String(index);
-      label.append(radio, document.createTextNode(option));
-      form.append(label);
-    });
-    const voteBtn = document.createElement("button");
-    voteBtn.textContent = "ثبت رأی";
-    voteBtn.addEventListener("click", async () => {
-      const selected = form.querySelector('input[type="radio"]:checked');
-      if (!selected) return alert("لطفاً یک گزینه انتخاب کنید.");
-      voteBtn.disabled = true;
-      try {
-        await ensureAnonymousSession();
-        const voteRef = doc(db, "polls", poll.id, "votes", currentUser.uid);
-        await addDocIfAllowed(voteRef, Number(selected.value));
-        message($("publicMessage"), "رأی شما با موفقیت ثبت شد. سپاس از مشارکت شما.", "success");
-        voteBtn.textContent = "رأی ثبت شد";
-        form.querySelectorAll("input").forEach(x => x.disabled = true);
-      } catch (e) {
-        console.error("vote error:", e);
-        if (e.code === "permission-denied" || e.code === "already-exists") {
-          message($("publicMessage"), "رأی شما قبلاً ثبت شده یا این نظرسنجی دیگر فعال نیست.", "error");
-        } else {
-          message($("publicMessage"), "ثبت رأی انجام نشد. اتصال اینترنت و تنظیمات Firebase را بررسی کنید.", "error");
-        }
-        voteBtn.disabled = false;
-      }
-    });
-    card.append(form, voteBtn);
-    host.append(card);
-  }
+   }
+   await setDoc(ref,{
+    optionIndex:Number(selected.value),
+    createdAt:serverTimestamp()
+   });
+   message("pollMessage","رأی شما با موفقیت ثبت شد. سپاس از مشارکت شما.");
+   card.querySelectorAll("input,button").forEach(x=>x.disabled=true);
+  }catch(e){
+   console.error(e);
+   message("pollMessage",errorText(e),true);
+  }finally{vote.disabled=false}
+ });
+ actions.append(vote);
+ if(isAdmin){
+  const result=make("button","secondary","مشاهده نتایج");
+  result.addEventListener("click",()=>showResults(poll,card));
+  actions.append(result);
+ }
+ card.append(actions);
+ return card;
 }
 
-// شناسه سند رأی برابر UID کاربر است تا هر شناسه فقط یک رأی ثبت کند.
-async function addDocIfAllowed(ref, optionIndex) {
-  const { setDoc } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
-  await setDoc(ref, { optionIndex, createdAt: serverTimestamp() });
-}
-
-async function loginAdmin() {
-  clearMessage($("adminMessage"));
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  if (!email || !password) return message($("adminMessage"), "ایمیل و رمز عبور را وارد کنید.", "error");
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch (e) {
-    console.error("admin login error:", e);
-    const code = e?.code || "unknown";
-    const friendly = {
-      "auth/invalid-credential": "ایمیل یا رمز عبور صحیح نیست. لطفاً اطلاعات حساب مدیر را بررسی کنید.",
-      "auth/wrong-password": "رمز عبور نادرست است. رمز فعلی حساب Firebase را وارد کنید.",
-      "auth/user-not-found": "این ایمیل در Firebase Authentication ثبت نشده است.",
-      "auth/invalid-email": "قالب ایمیل واردشده معتبر نیست.",
-      "auth/too-many-requests": "تلاش‌های ورود زیاد بوده است. کمی صبر کنید و دوباره امتحان کنید.",
-      "auth/unauthorized-domain": "دامنه سایت در Firebase مجاز نشده است. دامنه GitHub Pages را در Authorized domains اضافه کنید.",
-      "auth/network-request-failed": "ارتباط اینترنت یا دسترسی به سرویس Firebase برقرار نیست.",
-      "auth/operation-not-allowed": "روش ورود ایمیل و رمز عبور در Firebase فعال نیست."
-    };
-    const detail = friendly[code] || ("خطای Firebase: " + code);
-    message($("adminMessage"), detail + " (کد: " + code + ")", "error");
-  }
-}
-
-async function createPoll() {
-  clearMessage($("adminMessage"));
-  const question = $("question").value.trim();
-  const options = [...document.querySelectorAll(".pollOption")].map(x => x.value.trim()).filter(Boolean);
-  if (!question || options.length < 2) return message($("adminMessage"), "سؤال و دست‌کم دو گزینه لازم است.", "error");
-  if (options.length > 8) return message($("adminMessage"), "حداکثر ۸ گزینه مجاز است.", "error");
-  $("createBtn").disabled = true;
-  try {
-    await addDoc(collection(db, "polls"), {
-      question, options, active: true, createdBy: currentUser.uid,
-      createdAt: serverTimestamp()
-    });
-    $("question").value = "";
-    document.querySelectorAll(".pollOption").forEach(x => x.value = "");
-    message($("adminMessage"), "نظرسنجی با موفقیت منتشر شد.", "success");
-    await loadPolls();
-  } catch (e) {
-    console.error("createPoll error:", e);
-    message($("adminMessage"), "ساخت نظرسنجی ناموفق بود. قوانین Firestore را بررسی کنید.", "error");
-  } finally {
-    $("createBtn").disabled = false;
-  }
-}
-
-async function showResults(poll) {
-  const host = $("adminPollList");
-  try {
-    const snap = await getDocs(collection(db, "polls", poll.id, "votes"));
-    const counts = poll.options.map(() => 0);
-    snap.forEach(d => {
-      const i = Number(d.data().optionIndex);
-      if (Number.isInteger(i) && i >= 0 && i < counts.length) counts[i]++;
-    });
-    const total = counts.reduce((a,b)=>a+b,0);
-    const report = document.createElement("div");
-    report.className = "poll";
-    report.append(safeText("strong", "گزارش: " + poll.question));
-    report.append(safeText("div", "مجموع آرا: " + total, "meta"));
-    poll.options.forEach((option,i) => {
-      const pct = total ? Math.round(counts[i] * 100 / total) : 0;
-      report.append(safeText("div", `${option} — ${counts[i]} رأی (${pct}٪)`));
-      const bar = document.createElement("div"); bar.className = "bar";
-      const fill = document.createElement("span"); fill.style.width = pct + "%";
-      bar.append(fill); report.append(bar);
-    });
-    host.prepend(report);
-  } catch (e) {
-    console.error("showResults error:", e);
-    message($("adminMessage"), "گزارش قابل دریافت نیست. قوانین خواندن آرای مدیر را بررسی کنید.", "error");
-  }
-}
-
-function renderAdminPolls() {
-  const host = $("adminPollList");
-  host.replaceChildren();
-  if (!pollsCache.length) {
-    host.append(safeText("p", "هنوز نظرسنجی فعالی ایجاد نشده است.", "muted"));
-    return;
-  }
-  pollsCache.forEach(poll => {
-    const row = document.createElement("div");
-    row.className = "poll";
-    row.append(safeText("strong", poll.question));
-    row.append(safeText("div", (poll.options || []).length + " گزینه · فعال", "meta"));
-    const btn = document.createElement("button");
-    btn.className = "secondary";
-    btn.textContent = "مشاهده گزارش آرا";
-    btn.addEventListener("click", () => showResults(poll));
-    row.append(btn);
-    host.append(row);
+async function showResults(poll,card){
+ try{
+  const snap=await getDocs(collection(db,"polls",poll.id,"votes"));
+  const counts=(poll.options||[]).map(()=>0);
+  snap.forEach(d=>{
+   const i=d.data().optionIndex;
+   if(Number.isInteger(i)&&i>=0&&i<counts.length)counts[i]++;
   });
+  const total=counts.reduce((a,b)=>a+b,0);
+  const box=make("div","message");
+  box.append(make("strong","","نتایج: "+total+" رأی"));
+  (poll.options||[]).forEach((option,i)=>{
+   const percent=total?Math.round(counts[i]/total*100):0;
+   const line=make("div","","");
+   line.append(make("div","",option+": "+counts[i]+" رأی ("+percent+"٪)"));
+   const bar=make("div","bar","");
+   const fill=document.createElement("span");
+   fill.style.width=percent+"%";
+   bar.append(fill);
+   line.append(bar);
+   box.append(line);
+  });
+  const old=card.querySelector(".results-box");
+  if(old)old.remove();
+  box.classList.add("results-box");
+  card.append(box);
+ }catch(e){
+  message("adminMessage",errorText(e),true);
+ }
 }
 
-$("loginBtn").addEventListener("click", loginAdmin);
-$("createBtn").addEventListener("click", createPoll);
-$("addOptionBtn").addEventListener("click", () => {
-  const count = document.querySelectorAll(".pollOption").length;
-  if (count >= 8) return alert("حداکثر ۸ گزینه مجاز است.");
-  const input = document.createElement("input");
-  input.className = "pollOption";
-  input.type = "text";
-  input.placeholder = "گزینه " + (count + 1);
-  $("optionInputs").append(input);
+onAuthStateChanged(auth,async user=>{
+ isAdmin=!!user&&user.uid===ADMIN_UID;
+ $("adminLoginPanel").classList.toggle("hidden",isAdmin);
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
+ status(isAdmin?"مدیر وارد شده است":user?.isAnonymous?"اتصال برقرار است؛ رأی‌دهی ناشناس":"در حال اتصال...");
+ await loadPolls();
 });
-$("logoutBtn").addEventListener("click", async () => {
+
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("adminEmail").value.trim();
+ const password=$("adminPassword").value;
+ if(!email||!password)return message("loginMessage","ایمیل و رمز عبور را وارد کنید.",true);
+ $("loginBtn").disabled=true;
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  $("adminPassword").value="";
+  message("loginMessage","ورود موفقیت‌آمیز بود.");
+ }catch(e){
+  console.error(e);
+  message("loginMessage",errorText(e),true);
+ }finally{$("loginBtn").disabled=false}
+});
+
+$("createPollBtn").addEventListener("click",async()=>{
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)
+  return message("adminMessage","ابتدا با حساب مدیر وارد شوید.",true);
+ const question=$("question").value.trim();
+ const options=$("options").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ if(!question)return message("adminMessage","متن سؤال را وارد کنید.",true);
+ if(options.length<2||options.length>8)
+  return message("adminMessage","تعداد گزینه‌ها باید بین ۲ تا ۸ باشد.",true);
+ $("createPollBtn").disabled=true;
+ try{
+  await addDoc(collection(db,"polls"),{
+   question,options,active:true,
+   createdBy:auth.currentUser.uid,
+   createdAt:serverTimestamp()
+  });
+  $("question").value="";
+  $("options").value="";
+  message("adminMessage","نظرسنجی با موفقیت ایجاد شد.");
+  await loadPolls();
+ }catch(e){
+  console.error(e);
+  message("adminMessage",errorText(e),true);
+ }finally{$("createPollBtn").disabled=false}
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ try{
   await signOut(auth);
   await signInAnonymously(auth);
+  message("pollMessage","از حساب مدیر خارج شدید.");
+ }catch(e){message("adminMessage",errorText(e),true)}
 });
 
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
-  if (!user) {
-    try {
-      await signInAnonymously(auth);
-    } catch(e) {
-      console.error("anonymous auth error:", e);
-      setConnection("خطا در ورود ناشناس");
-    }
-    return;
-  }
-  isAdmin = user.uid === ADMIN_UID;
-  setConnection("متصل");
-  $("adminLogin").classList.toggle("hidden", isAdmin);
-  $("adminPanel").classList.toggle("hidden", !isAdmin);
-  if (isAdmin) clearMessage($("adminMessage"));
-  await loadPolls();
-});
-
-// ورود ناشناس برای بازدیدکنندگان عمومی
-if (!auth.currentUser) {
-  signInAnonymously(auth).catch(e => {
-    console.error("anonymous sign-in error:", e);
-    setConnection("ورود ناشناس فعال نیست");
-  });
+if(!auth.currentUser){
+ signInAnonymously(auth).catch(e=>{
+  console.error(e);
+  status("خطا در اتصال");
+  message("pollMessage",errorText(e),true);
+ });
 }
 </script>
 </body>
